@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delhi House Price Predictor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 400px; }
+        h2 { text-align: center; color: #333; }
+        label { margin-top: 15px; display: block; color: #666; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; background-color: #4CAF50; color: white; padding: 12px; margin-top: 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #45a049; }
+        .result { margin-top: 25px; text-align: center; font-size: 1.4em; color: #2c3e50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🏠 Delhi House AI</h2>
+        <form action="/predict" method="post">
+            <label>Area (Sq Ft)</label>
+            <input type="number" name="area" placeholder="e.g. 1200" required>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>BHK</label>
+                    <input type="number" name="bhk" placeholder="3" required>
+                </div>
+                <div style="flex: 1;">
+                    <label>Bathrooms</label>
+                    <input type="number" name="bathrooms" placeholder="2" required>
+                </div>
+            </div>
+
+            <label>Locality Tier</label>
+            <select name="wealth_score">
+                <option value="50">Tier 1: Ultra Premium (Vasant Vihar, Golf Links)</option>
+                <option value="40">Tier 2: Premium (GK, Hauz Khas, Defence Col)</option>
+                <option value="30">Tier 3: Upper Mid (Lajpat Nagar, Malviya Ngr)</option>
+                <option value="25" selected>Tier 4: Mid Segment (Dwarka, Rohini)</option>
+                <option value="10">Tier 5: Affordable (Uttam Nagar, Laxmi Ngr)</option>
+            </select>
+
+            <label>Metro Connectivity</label>
+            <select name="conn_score">
+                <option value="10">High (Near Major Metro Station)</option>
+                <option value="5">Average (Road Access Only)</option>
+            </select>
+
+            <label>Parking Spots</label>
+            <input type="number" name="parking" placeholder="1">
+
+            <label>Furnishing</label>
+            <select name="furnishing">
+                <option value="Semi-Furnished">Semi-Furnished</option>
+                <option value="Furnished">Fully Furnished</option>
+                <option value="Unfurnished">Unfurnished</option>
+            </select>
+
+            <label>Property Type</label>
+            <select name="type">
+                <option value="Apartment">Apartment</option>
+                <option value="Builder_Floor">Builder Floor</option>
+            </select>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        <div class="result">{{ prediction_text }}</div>
+    </div>
+</body>
+</html>
